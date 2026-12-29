@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Periodic Table of Heritage — NHLE Structural DNA &amp; Rarity Explorer</title>
+    <meta
+      name="description"
+      content="Explore Historic England's National Heritage List for England (NHLE) as an interactive Periodic Table of Heritage—with themed 100-site packs, Wikidata photography, live ArcGIS GeoJSON maps, and rarity scoring."
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph / Social Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Periodic Table of Heritage" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="Periodic Table of Heritage — NHLE Structural DNA &amp; Rarity Explorer" />
+    <meta
+      property="og:description"
+      content="An interactive Periodic Table of Historic England's National Heritage List (NHLE) organized across 8 typologies and 8 chronological eras, featuring themed 100-site packs, Wikidata photos, and live ArcGIS GeoJSON maps."
+    />
+    <meta property="og:image" content="./og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Periodic Table of Heritage showing colour-coded Historic England NHLE designation tiles (WHS, GI, GII*, SM, RPG, RB, PW) arranged across historical periods and architectural typologies"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Periodic Table of Heritage — NHLE Structural DNA &amp; Rarity Explorer" />
+    <meta
+      name="twitter:description"
+      content="Interactive Periodic Table of Historic England NHLE sites with 6 themed 100-site packs, Wikidata photography, live ArcGIS GeoJSON footprints, and SVG/PNG poster export."
+    />
+    <meta name="twitter:image" content="./og-card.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Periodic Table of Heritage — interactive matrix of England's protected historic sites"
+    />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Periodic Table of Heritage — NHLE Structural DNA & Rarity Explorer",
+        "description": "Zero-backend open-source web explorer organizing Historic England National Heritage List for England (NHLE) assets into an interactive 8×8 Periodic Table by typology, chronological era, designation tier, and rarity.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en-GB",
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "./og-card.png",
+        "isBasedOn": {
+          "@type": "Dataset",
+          "name": "National Heritage List for England (NHLE)",
+          "creator": {
+            "@type": "Organization",
+            "name": "Historic England"
+          },
+          "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#f5f0e6] text-stone-900 dark:bg-[#070b16] dark:text-slate-100 selection:bg-amber-200/80 dark:selection:bg-indigo-700/70">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

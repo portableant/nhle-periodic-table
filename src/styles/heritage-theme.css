@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Periodic Table of Heritage — Bespoke Archival Enamel & Glass CSS System
+   ========================================================================== */
+
+:root {
+  --ht-canvas: #f5f0e6;
+  --ht-dock-bg: rgba(255, 253, 248, 0.86);
+  --ht-dock-border: rgba(168, 162, 158, 0.28);
+  --ht-filter-bg: rgba(250, 247, 240, 0.82);
+  --ht-card-bg: rgba(255, 254, 251, 0.88);
+  --ht-card-border: rgba(168, 162, 158, 0.34);
+  --ht-card-specular: rgba(255, 255, 255, 0.88);
+  --ht-popover-bg: rgba(255, 254, 251, 0.96);
+  --ht-ink: #1c1917;
+  --ht-ink-muted: #57534e;
+  --ht-accent: #4f46e5;
+  --ht-shadow-dock: 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px -16px rgba(28, 25, 23, 0.18);
+  --ht-shadow-card:
+    0 1px 2px rgba(28, 25, 23, 0.05),
+    0 4px 12px -4px rgba(28, 25, 23, 0.08),
+    inset 0 1px 0 var(--ht-card-specular);
+  --ht-shadow-popover:
+    0 24px 48px -12px rgba(28, 25, 23, 0.22),
+    0 4px 14px -4px rgba(28, 25, 23, 0.1),
+    0 0 0 1px rgba(168, 162, 158, 0.28);
+}
+
+.dark {
+  --ht-canvas: #070b16;
+  --ht-dock-bg: rgba(11, 16, 33, 0.84);
+  --ht-dock-border: rgba(148, 163, 184, 0.16);
+  --ht-filter-bg: rgba(9, 14, 29, 0.78);
+  --ht-card-bg: rgba(15, 23, 42, 0.82);
+  --ht-card-border: rgba(148, 163, 184, 0.18);
+  --ht-card-specular: rgba(255, 255, 255, 0.14);
+  --ht-popover-bg: rgba(13, 19, 38, 0.96);
+  --ht-ink: #f8fafc;
+  --ht-ink-muted: #94a3b8;
+  --ht-accent: #818cf8;
+  --ht-shadow-dock: 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px -16px rgba(2, 6, 23, 0.7);
+  --ht-shadow-card:
+    0 2px 6px rgba(2, 6, 23, 0.35),
+    0 8px 18px -6px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 var(--ht-card-specular);
+  --ht-shadow-popover:
+    0 28px 56px -12px rgba(2, 6, 23, 0.75),
+    0 0 0 1px rgba(148, 163, 184, 0.2);
+}
+
+/* Warm architectural gallery & nocturnal observatory backdrop */
+.heritage-canvas-bg {
+  background-color: var(--ht-canvas);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 6% 4%, rgba(245, 158, 11, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 94% 6%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 48% at 82% 94%, rgba(168, 85, 247, 0.11), transparent 70%),
+    radial-gradient(ellipse 48% 44% at 14% 92%, rgba(16, 185, 129, 0.1), transparent 70%),
+    radial-gradient(rgba(120, 113, 108, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.dark .heritage-canvas-bg {
+  background-color: var(--ht-canvas);
+  background-image:
+    radial-gradient(ellipse 58% 46% at 8% 6%, rgba(99, 102, 241, 0.22), transparent 70%),
+    radial-gradient(ellipse 54% 46% at 92% 10%, rgba(14, 165, 233, 0.18), transparent 70%),
+    radial-gradient(ellipse 52% 48% at 78% 92%, rgba(168, 85, 247, 0.18), transparent 70%),
+    radial-gradient(ellipse 48% 45% at 16% 90%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Frosted command dock & filter ribbon */
+.heritage-dock {
+  background: var(--ht-dock-bg);
+  border-bottom: 1px solid var(--ht-dock-border);
+  box-shadow: var(--ht-shadow-dock);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+}
+
+.heritage-ribbon {
+  background: var(--ht-filter-bg);
+  border-bottom: 1px solid var(--ht-dock-border);
+  backdrop-filter: blur(14px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+}
+
+/* Enamel-gloss heritage element tile with colour-reactive hover aura */
+.heritage-card {
+  position: relative;
+  border-radius: 13px;
+  box-shadow: var(--ht-shadow-card);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.heritage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.14) 36%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  z-index: 1;
+}
+
+.dark .heritage-card::before {
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+.heritage-card:hover:not(.is-dimmed) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px -10px color-mix(in srgb, var(--card-accent, #4f46e5) 36%, rgba(15, 23, 42, 0.2)),
+    0 4px 10px -3px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 var(--ht-card-specular);
+}
+
+/* Engraved architectural empty matrix slot */
+.heritage-empty-cell {
+  border-radius: 13px;
+  border: 1px dashed rgba(168, 162, 158, 0.42);
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(168, 162, 158, 0.14) calc(50% - 0.5px), rgba(168, 162, 158, 0.14) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(168, 162, 158, 0.14) calc(50% - 0.5px), rgba(168, 162, 158, 0.14) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    rgba(255, 253, 248, 0.34);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+}
+
+.dark .heritage-empty-cell {
+  border-color: rgba(51, 65, 85, 0.55);
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(148, 163, 184, 0.1) calc(50% - 0.5px), rgba(148, 163, 184, 0.1) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(148, 163, 184, 0.1) calc(50% - 0.5px), rgba(148, 163, 184, 0.1) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    rgba(15, 23, 42, 0.28);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+}
+
+/* Viewport-safe floating popover animation */
+@keyframes heritagePopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.heritage-popover {
+  background: var(--ht-popover-bg);
+  box-shadow: var(--ht-shadow-popover);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  animation: heritagePopoverIn 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Clean horizontal pill ribbon scrolling without chunky scrollbars */
+.ribbon-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ribbon-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Driver.js Interactive Tour — Warm Gallery & Midnight Observatory Theme
+   ========================================================================== */
+.driver-popover.heritage-driver-popover {
+  background: var(--ht-popover-bg);
+  color: var(--ht-ink);
+  border-radius: 16px;
+  padding: 18px 20px;
+  max-width: 360px;
+  border: 1px solid var(--ht-dock-border);
+  box-shadow: var(--ht-shadow-popover);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ht-ink);
+  margin-bottom: 6px;
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-description {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ht-ink-muted);
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-progress-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ht-ink-muted);
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-footer {
+  margin-top: 14px;
+  gap: 8px;
+}
+
+.driver-popover.heritage-driver-popover button {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 9px;
+  padding: 6px 12px;
+  text-shadow: none;
+  transition: transform 140ms ease, filter 140ms ease, background 140ms ease;
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-next-btn {
+  background: linear-gradient(135deg, #4f46e5, #7e22ce);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px -3px rgba(79, 70, 229, 0.45);
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-next-btn:hover {
+  filter: brightness(1.08);
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-prev-btn {
+  background: transparent;
+  color: var(--ht-ink);
+  border: 1px solid var(--ht-card-border);
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-prev-btn:hover {
+  background: rgba(120, 113, 108, 0.1);
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-close-btn {
+  color: var(--ht-ink-muted);
+  top: 12px;
+  right: 12px;
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-close-btn:hover {
+  color: var(--ht-ink);
+}
+
+.driver-popover.heritage-driver-popover .driver-popover-arrow-side-left {
+  border-left-color: var(--ht-popover-bg);
+}
+.driver-popover.heritage-driver-popover .driver-popover-arrow-side-right {
+  border-right-color: var(--ht-popover-bg);
+}
+.driver-popover.heritage-driver-popover .driver-popover-arrow-side-top {
+  border-top-color: var(--ht-popover-bg);
+}
+.driver-popover.heritage-driver-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--ht-popover-bg);
+}

@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Legacy utility aliases mapped onto our bespoke theme system */
+.gloss-tile {
+  position: relative;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+.gloss-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.14) 36%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  z-index: 1;
+}
+
+.dark .gloss-tile::before {
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+.glass-bar {
+  background: var(--ht-dock-bg);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+}
+
+/* Crisp custom scrollbars */
+.periodic-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.periodic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.periodic-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 113, 108, 0.34);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.periodic-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(120, 113, 108, 0.56);
+}
+
+/* Focus-visible ring for ARIA grid accessibility */
+.tile-focus:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+  z-index: 30;
+}
+
+/* Leaflet map refinements inside cards & drawer */
+.leaflet-container {
+  font-family: inherit;
+  background: #0f172a;
+}
+
+.leaflet-control-attribution {
+  font-size: 8.5px !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: rgba(226, 232, 240, 0.85) !important;
+  padding: 1px 5px !important;
+  border-top-left-radius: 4px;
+}
+
+.leaflet-control-attribution a {
+  color: #7dd3fc !important;
+}
