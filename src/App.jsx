@@ -178,7 +178,7 @@ export default function App() {
     }
   }, [initialUrlState, queryLiveKeyword, queryLiveRadius]);
 
-  // Auto-open deep-linked NHLE site (?site=1010140) once records are hydrated
+  // Auto-open deep-linked NHLE site (?site=1000097) once records are hydrated
   useEffect(() => {
     const targetId = pendingSiteRef.current;
     if (!targetId || enrichedRecords.length === 0) return;

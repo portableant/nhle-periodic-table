@@ -1,6 +1,6 @@
 [
   {
-    "listEntry": "1010140",
+    "listEntry": "1000097",
     "name": "Stonehenge",
     "shortName": "Stonehenge",
     "designation": "WHS",
@@ -59,7 +59,7 @@
     "packHighlight": "Family Icon · Crown Jewels, Yeoman Warders & legendary ravens"
   },
   {
-    "listEntry": "1000102",
+    "listEntry": "1000094",
     "name": "Fountains Abbey & Studley Royal",
     "shortName": "Fountains Abbey",
     "designation": "WHS",
@@ -78,7 +78,7 @@
     "description": "Founded in 1132 by thirteen Benedictine monks seeking austere Cistercian reform, Fountains Abbey grew into one of England’s wealthiest monastic houses. Its soaring Chapel of the Nine Altars, vaulted cellarium, and Huby’s Tower stand intact in Skell Valley, seamlessly integrated into Georgian Studley Royal."
   },
   {
-    "listEntry": "1158970",
+    "listEntry": "1000089",
     "name": "Durham Cathedral",
     "shortName": "Durham Cathedral",
     "designation": "WHS",
@@ -97,7 +97,7 @@
     "description": "Commanding a rocky peninsula above the River Wear, Durham Cathedral is regarded as the supreme monument of Norman Romanesque architecture in Europe. Its bold incised cylindrical piers and pioneering high rib-vaulted nave laid the structural foundations for Gothic architecture."
   },
   {
-    "listEntry": "1223209",
+    "listEntry": "1000091",
     "name": "Blenheim Palace",
     "shortName": "Blenheim Palace",
     "designation": "WHS",
@@ -116,7 +116,7 @@
     "description": "Built as a nation’s gift to John Churchill, 1st Duke of Marlborough after the 1704 Battle of Blenheim, the palace fuses martial grandeur with theatrical Baroque massing. Sir John Vanbrugh and Nicholas Hawksmoor created a dramatic forecourt sequence complemented later by Lancelot Brown’s lake and bridge."
   },
   {
-    "listEntry": "1000105",
+    "listEntry": "1000100",
     "name": "Cromford Mill (Derwent Valley Mills)",
     "shortName": "Cromford Mill",
     "designation": "WHS",
@@ -135,7 +135,7 @@
     "description": "Built by Richard Arkwright in 1771 to house his patented water-frame spinning machinery, Cromford Mill established the prototype for the multi-storey mechanised factory and planned industrial worker community, forming the core of the Derwent Valley Mills World Heritage Site."
   },
   {
-    "listEntry": "1000097",
+    "listEntry": "1000090",
     "name": "The Iron Bridge, Ironbridge Gorge",
     "shortName": "The Iron Bridge",
     "designation": "WHS",
@@ -154,7 +154,7 @@
     "description": "Cast at Abraham Darby III’s Coalbrookdale furnace to Thomas Farnolls Pritchard’s design and erected across the River Severn in 1779, the 30-metre-span Iron Bridge proved the structural potential of cast iron in civil engineering without a single bolt or rivet."
   },
   {
-    "listEntry": "1000830",
+    "listEntry": "1000102",
     "name": "Royal Botanic Gardens, Kew",
     "shortName": "Kew Gardens",
     "designation": "WHS",
@@ -174,7 +174,7 @@
     "packHighlight": "Family Icon · Giant tropical glasshouses, treetop walkway & royal pagoda"
   },
   {
-    "listEntry": "1000104",
+    "listEntry": "1000099",
     "name": "Saltaire Model Industrial Village & Salts Mill",
     "shortName": "Saltaire Model Village",
     "designation": "WHS",
@@ -193,7 +193,7 @@
     "description": "Designed by Lockwood & Mawson for alpaca-wool magnate Sir Titus Salt, Saltaire remains virtually intact as a paternalistic Victorian town-planning exemplar, combining the monumental Italianate Salts Mill with neat stone terraces, almshouses, Congregational church, and Roberts Park."
   },
   {
-    "listEntry": "1226885",
+    "listEntry": "1466112",
     "name": "Jodrell Bank Observatory (Lovell Telescope)",
     "shortName": "Lovell Telescope",
     "designation": "WHS",
@@ -213,7 +213,7 @@
     "packHighlight": "Family Icon · Giant 76-metre steerable space-tracking radio telescope"
   },
   {
-    "listEntry": "1000095",
+    "listEntry": "1000093",
     "name": "Canterbury Cathedral, St Augustine’s Abbey & St Martin’s Church",
     "shortName": "Canterbury Cathedral",
     "designation": "WHS",
@@ -232,7 +232,7 @@
     "description": "Founded by St Augustine in AD 597 and rebuilt from 1070 onwards by Archbishop Lanfranc and master mason William of Sens, Canterbury Cathedral introduced French Gothic rib-vaulting to England and became one of medieval Europe’s greatest pilgrimage shrines following the 1170 martyrdom of Thomas Becket."
   },
   {
-    "listEntry": "1000096",
+    "listEntry": "1000095",
     "name": "Palace of Westminster & Westminster Abbey",
     "shortName": "Westminster Abbey",
     "designation": "WHS",
@@ -251,7 +251,7 @@
     "description": "Rebuilt by Henry III from 1245 as a royal mausoleum and coronation theatre, Westminster Abbey combines the loftiest Gothic nave in England with the dazzling pendant fan vaults of Henry VII’s Chapel (1503–19), paired across Parliament Square with Barry and Pugin’s Houses of Parliament."
   },
   {
-    "listEntry": "1000103",
+    "listEntry": "1000096",
     "name": "Maritime Greenwich (Royal Naval College & Queen’s House)",
     "shortName": "Maritime Greenwich",
     "designation": "WHS",
@@ -270,7 +270,7 @@
     "description": "Maritime Greenwich brings together Inigo Jones’s pure white Palladian Queen’s House (1616), Sir Christopher Wren’s twin-domed Royal Hospital for Seamen with Thornhill’s Painted Hall, and the Royal Observatory on Greenwich Hill where Longitude 0° was established."
   },
   {
-    "listEntry": "1000107",
+    "listEntry": "1000105",
     "name": "Cornwall & West Devon Mining Landscape (Botallack Crowns)",
     "shortName": "Botallack Tin Mines",
     "designation": "WHS",
@@ -289,7 +289,7 @@
     "description": "Perched precariously on sheer granite crags above Atlantic surf, the Crown Engine Houses at Botallack pumped water from submarine tin and copper lodes extending half a kilometre under the sea—exporting Cornish steam-pumping technology across the globe."
   },
   {
-    "listEntry": "1272276",
+    "listEntry": "1225665",
     "name": "Penguin Pool, ZSL London Zoo",
     "shortName": "Lubetkin Penguin Pool",
     "designation": "GI",
@@ -300,7 +300,7 @@
     "county": "Greater London",
     "district": "City of Westminster",
     "parish": "Non-Civil Parish",
-    "gridRef": "TQ 2786 8339",
+    "gridRef": "TQ 2817 8329",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -309,7 +309,7 @@
     "packHighlight": "Family Icon · ZSL London Zoo’s sculptural modernist Penguin Pool"
   },
   {
-    "listEntry": "1019074",
+    "listEntry": "1019075",
     "name": "Dover Castle (Great Tower & Medieval Tunnels)",
     "shortName": "Dover Castle",
     "designation": "SM",
@@ -320,7 +320,7 @@
     "county": "Kent",
     "district": "Dover",
     "parish": "Dover",
-    "gridRef": "TR 3255 4181",
+    "gridRef": "TR 3264 4181",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -329,7 +329,7 @@
     "packHighlight": "Family Icon · Climb Henry II’s Great Tower & explore secret wartime tunnels"
   },
   {
-    "listEntry": "1014258",
+    "listEntry": "1044134",
     "name": "Bodiam Castle",
     "shortName": "Bodiam Castle",
     "designation": "GI",
@@ -349,7 +349,7 @@
     "packHighlight": "Family Icon · Fairytale moated castle complete with portcullis & drawbridge"
   },
   {
-    "listEntry": "1004625",
+    "listEntry": "1280155",
     "name": "Bamburgh Castle",
     "shortName": "Bamburgh Castle",
     "designation": "GI",
@@ -369,7 +369,7 @@
     "packHighlight": "Family Icon · Dramatic coastal fortress overlooking sandy Bamburgh beach"
   },
   {
-    "listEntry": "1014402",
+    "listEntry": "1121000",
     "name": "Corfe Castle",
     "shortName": "Corfe Castle",
     "designation": "GI",
@@ -408,7 +408,7 @@
     "packHighlight": "Family Icon · Enormous Iron Age hillfort ramparts to scramble across"
   },
   {
-    "listEntry": "1008104",
+    "listEntry": "1015546",
     "name": "Avebury Henge & Stone Circles",
     "shortName": "Avebury Henge",
     "designation": "SM",
@@ -427,7 +427,7 @@
     "description": "Encompassing over 11 hectares, Avebury comprises a massive chalk bank and internal ditch enclosing an outer circle of roughly 100 sarsen stones and two inner stone circles. Linked to West Kennet Avenue and Silbury Hill, it forms the northern anchor of the Stonehenge and Avebury World Heritage Site."
   },
   {
-    "listEntry": "1014893",
+    "listEntry": "1003619",
     "name": "Grime's Graves Flint Mines",
     "shortName": "Grime's Graves",
     "designation": "SM",
@@ -466,7 +466,7 @@
     "description": "Dendrochronology dates the felling of the oaks used to build the Sweet Track to the winter of 3807/3806 BC, making it one of the oldest engineered trackways in the world. Prefabricated rails, crossed pegs, and oak walkway planks carried travellers dry-shod across the Somerset Levels peat marsh between Westhay Island and the Polden Hills."
   },
   {
-    "listEntry": "1000072",
+    "listEntry": "1000075",
     "name": "Mary Rose Wreck Site (The Solent)",
     "shortName": "Mary Rose Wreck",
     "designation": "PW",
@@ -477,7 +477,7 @@
     "county": "Hampshire",
     "district": "Portsmouth (Offshore)",
     "parish": "Solent",
-    "gridRef": "SZ 6148 9358",
+    "gridRef": "SZ 6327 9642",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -486,7 +486,7 @@
     "packHighlight": "Family Icon · Henry VIII’s sunken Tudor warship in the Solent"
   },
   {
-    "listEntry": "1041990",
+    "listEntry": "1042076",
     "name": "Cragside House & Hydroelectric Estate",
     "shortName": "Cragside House",
     "designation": "GI",
@@ -497,7 +497,7 @@
     "county": "Northumberland",
     "district": "Northumberland",
     "parish": "Cartington",
-    "gridRef": "NU 0724 0223",
+    "gridRef": "NU 0738 0217",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -506,7 +506,7 @@
     "packHighlight": "Family Icon · Victorian inventor’s fairytale house powered by hydroelectricity"
   },
   {
-    "listEntry": "1395434",
+    "listEntry": "1394021",
     "name": "The Roman Baths & Temple of Sulis Minerva",
     "shortName": "Roman Baths, Bath",
     "designation": "GI",
@@ -546,7 +546,7 @@
     "packHighlight": "Family Icon · Giant Victorian boat-lifting machine on the Cheshire canals"
   },
   {
-    "listEntry": "1202132",
+    "listEntry": "1205734",
     "name": "Clifton Suspension Bridge",
     "shortName": "Clifton Suspension Bridge",
     "designation": "GI",
@@ -584,7 +584,7 @@
     "description": "Built by over 2,000 navvies for the Settle–Carlisle Railway beneath the slopes of Whernside and Ingleborough, John Sydney Crossley’s Ribblehead Viaduct carries trains 32 metres above Batty Moss on massive tapered stone piers and brick-lined vaults."
   },
   {
-    "listEntry": "1386293",
+    "listEntry": "1386470",
     "name": "Smeaton’s Tower (Third Eddystone Lighthouse)",
     "shortName": "Smeaton's Tower",
     "designation": "GI",
@@ -595,7 +595,7 @@
     "county": "Devon",
     "district": "Plymouth",
     "parish": "Non-Civil Parish",
-    "gridRef": "SX 4767 5365",
+    "gridRef": "SX 4776 5380",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -603,7 +603,7 @@
     "description": "Originally built on the treacherous Eddystone Rocks in 1759 using dovetailed granite blocks and newly formulated hydraulic lime mortar, Smeaton’s iconic red-and-white striped tower was carefully dismantled and re-erected on Plymouth Hoe in 1882."
   },
   {
-    "listEntry": "1129688",
+    "listEntry": "1129687",
     "name": "Clevedon Pier",
     "shortName": "Clevedon Pier",
     "designation": "GI",
@@ -614,7 +614,7 @@
     "county": "Somerset",
     "district": "North Somerset",
     "parish": "Clevedon",
-    "gridRef": "ST 3995 7187",
+    "gridRef": "ST 4009 7194",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -622,7 +622,7 @@
     "description": "Constructed in 1869 from inverted wrought-iron Barlow railway rails to withstand the Severn Estuary’s extreme 14-metre tidal range, Clevedon Pier is England’s only intact Grade I listed seaside pier, crowned by a delicate Japanese-inspired pagoda pavilion."
   },
   {
-    "listEntry": "1004569",
+    "listEntry": "1006068",
     "name": "Sutton Hoo Anglo-Saxon Ship Burial Cemetery",
     "shortName": "Sutton Hoo",
     "designation": "SM",
@@ -641,7 +641,7 @@
     "description": "Sutton Hoo comprises 18 surviving early medieval burial mounds constructed by the East Anglian royal dynasty. Excavated in 1939, Mound 1 contained the soil impression of a 27-metre clinker-built ship and an undisturbed burial chamber filled with gold-and-garnet regalia, silver from Byzantium, and the iconic Anglo-Saxon iron helmet."
   },
   {
-    "listEntry": "1005825",
+    "listEntry": "1005829",
     "name": "Fishbourne Roman Palace",
     "shortName": "Fishbourne Palace",
     "designation": "SM",
@@ -660,7 +660,7 @@
     "description": "Constructed around AD 75, probably for client king Tiberius Claudius Togidubnus, Fishbourne Roman Palace featured four colonnaded wings enclosing a formal bedding-trench garden. Its north wing retains extensive in-situ mosaic floors, including the celebrated 2nd-century Cupid riding a dolphin mosaic."
   },
   {
-    "listEntry": "1018584",
+    "listEntry": "1001860",
     "name": "Fort Nelson (Palmerston Fort), Portsdown Hill",
     "shortName": "Fort Nelson",
     "designation": "SM",
@@ -679,7 +679,7 @@
     "description": "Commissioned by Lord Palmerston in response to French naval expansion, Fort Nelson is a formidable hexagonal polygonal fortress surrounded by a deep chalk-cut dry moat swept by brick caponiers, underground ammunition magazines, and granite gun emplacements."
   },
   {
-    "listEntry": "1014275",
+    "listEntry": "1013380",
     "name": "Deal Castle (Henrician Device Fort)",
     "shortName": "Deal Castle",
     "designation": "SM",
@@ -698,7 +698,7 @@
     "description": "Built in extraordinary haste in 1539–40 as part of Henry VIII’s coastal Device Forts programme, Deal Castle is shaped like a six-petalled Tudor rose with concentric semicircular gun bastions and 145 embrasures designed to deliver sweeping crossfire over the Downs anchorage."
   },
   {
-    "listEntry": "1000015",
+    "listEntry": "1000013",
     "name": "Battle of Hastings Battlefield (1066)",
     "shortName": "Battle of Hastings",
     "designation": "RB",
@@ -709,7 +709,7 @@
     "county": "East Sussex",
     "district": "Rother",
     "parish": "Battle",
-    "gridRef": "TQ 7495 1564",
+    "gridRef": "TQ 7453 1556",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -736,7 +736,7 @@
     "description": "Metal-detecting landscape surveys recently pinpointed the core cavalry clash around Fenn Lane marshland, reshaping historical understanding of 22 August 1485. The registered landscape protects the historic marsh edge, ridge approaches, and artefact-bearing soils of England’s dynastic transition."
   },
   {
-    "listEntry": "1248543",
+    "listEntry": "1023581",
     "name": "Salisbury Cathedral (St Mary)",
     "shortName": "Salisbury Cathedral",
     "designation": "GI",
@@ -774,7 +774,7 @@
     "description": "Rising over the Roman principia of Eboracum, York Minster is one of the grandest Gothic cathedrals in northern Europe. Its wide Decorated nave, octagonal Chapter House, and colossal 1408 Great East Window by John Thornton preserve an unrivalled treasury of medieval stained glass."
   },
   {
-    "listEntry": "1014796",
+    "listEntry": "1017941",
     "name": "Whitby Abbey",
     "shortName": "Whitby Abbey",
     "designation": "SM",
@@ -793,7 +793,7 @@
     "description": "Originally established by St Hilda in AD 657 and famous for the 664 Synod of Whitby, the dramatic East Cliff silhouette today preserves the soaring Early English lancet choir and north transept of the 13th-century Benedictine abbey."
   },
   {
-    "listEntry": "1078928",
+    "listEntry": "1064241",
     "name": "Crossness Pumping Station (Beam Engine House)",
     "shortName": "Crossness Pumping Station",
     "designation": "GI",
@@ -804,7 +804,7 @@
     "county": "Greater London",
     "district": "Bexley",
     "parish": "Non-Civil Parish",
-    "gridRef": "TQ 4844 8084",
+    "gridRef": "TQ 4850 8108",
     "atRisk": true,
     "riskPriority": "medium",
     "riskNote": "Complex Victorian ironwork and historic boiler-house fabric require sustained capital restoration.",
@@ -812,7 +812,7 @@
     "description": "Built as the southern outfall of Bazalgette’s London main drainage system after the Great Stink of 1858, Crossness conceals extraordinary polychrome cast-iron Romanesque filigree around its Octagon Hall and houses the largest surviving rotative steam beam engines in the world."
   },
   {
-    "listEntry": "1016455",
+    "listEntry": "1268250",
     "name": "Chatham Historic Dockyard — The Ropery",
     "shortName": "Chatham Ropery",
     "designation": "GI",
@@ -823,7 +823,7 @@
     "county": "Kent",
     "district": "Medway",
     "parish": "Chatham",
-    "gridRef": "TQ 7602 6945",
+    "gridRef": "TQ 7579 6884",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -831,7 +831,7 @@
     "description": "Completed in 1792 to supply rigging for Royal Navy warships including HMS Victory, Chatham’s 346-metre Double Ropehouse remains in active commercial rope production using historic machinery along its unbroken quarter-mile spinning floor."
   },
   {
-    "listEntry": "1358481",
+    "listEntry": "1249756",
     "name": "Royal Festival Hall",
     "shortName": "Royal Festival Hall",
     "designation": "GI",
@@ -869,7 +869,7 @@
     "description": "Containing over 40 classical temples, monuments, and Palladian bridges across rolling parkland, Stowe evolved from geometric formality into the archetype of the naturalistic English Landscape Garden, encoding Whig political allegory into lakes, vistas, and Elysian Fields."
   },
   {
-    "listEntry": "1017607",
+    "listEntry": "1005119",
     "name": "Denge Acoustic Mirrors (Sound Mirrors)",
     "shortName": "Denge Sound Mirrors",
     "designation": "SM",
@@ -880,7 +880,7 @@
     "county": "Kent",
     "district": "Folkestone and Hythe",
     "parish": "Lydd",
-    "gridRef": "TR 0712 1831",
+    "gridRef": "TR 0756 2162",
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
@@ -891,8 +891,8 @@
     "listEntry": "1031363",
     "name": "Woodhall Park (Heath Mount School)",
     "shortName": "Woodhall Park",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "domestic",
     "periodId": "tudor-stuart",
     "dateRange": "NHLE Listed 1952",
@@ -903,8 +903,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1031363).",
-    "description": "Woodhall Park (Heath Mount School) is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1031363, designated 1952, OS Grid Reference TL 31645 18896). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1031363).",
+    "description": "Woodhall Park (Heath Mount School) is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1031363, designated 1952, OS Grid Reference TL 31645 18896). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1031363",
     "source": "nhle-live-snapshot"
   },
@@ -933,8 +933,8 @@
     "listEntry": "1024741",
     "name": "Tyne Theatre and Opera House",
     "shortName": "Tyne Theatre and Opera House",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "civic",
     "periodId": "modern-postwar",
     "dateRange": "NHLE Listed 1974",
@@ -945,8 +945,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List for England (#1024741).",
-    "description": "Tyne Theatre and Opera House is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1024741, designated 1974, OS Grid Reference NZ 24362 64043). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundary and architectural details.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List for England (#1024741).",
+    "description": "Tyne Theatre and Opera House is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1024741, designated 1974, OS Grid Reference NZ 24362 64043). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundary and architectural details.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1024741",
     "source": "nhle-live-snapshot"
   },
@@ -996,8 +996,8 @@
     "listEntry": "1208792",
     "name": "St Nicholas' Chapel and Lighthouse",
     "shortName": "St Nicholas' Chapel and Lighthouse",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "ecclesiastical",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1951",
@@ -1008,8 +1008,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1208792).",
-    "description": "St Nicholas' Chapel and Lighthouse is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1208792, designated 1951, OS Grid Reference SS 52512 47891). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1208792).",
+    "description": "St Nicholas' Chapel and Lighthouse is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1208792, designated 1951, OS Grid Reference SS 52512 47891). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1208792",
     "source": "nhle-live-snapshot"
   },
@@ -1059,8 +1059,8 @@
     "listEntry": "1035136",
     "name": "Baddesley Clinton House and bridge over moat",
     "shortName": "Baddesley Clinton House and brid…",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "domestic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1967",
@@ -1071,8 +1071,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1035136).",
-    "description": "Baddesley Clinton House and bridge over moat is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1035136, designated 1967, OS Grid Reference SP 19955 71469). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1035136).",
+    "description": "Baddesley Clinton House and bridge over moat is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1035136, designated 1967, OS Grid Reference SP 19955 71469). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1035136",
     "source": "nhle-live-snapshot"
   },
@@ -1101,8 +1101,8 @@
     "listEntry": "1024813",
     "name": "The North Front of Grainger Market",
     "shortName": "The North Front of Grainger Market",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "civic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1954",
@@ -1113,8 +1113,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1024813).",
-    "description": "The North Front of Grainger Market is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1024813, designated 1954, OS Grid Reference NZ 24772 64365). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1024813).",
+    "description": "The North Front of Grainger Market is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1024813, designated 1954, OS Grid Reference NZ 24772 64365). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1024813",
     "source": "nhle-live-snapshot"
   },
@@ -1143,8 +1143,8 @@
     "listEntry": "1042870",
     "name": "Clock Tower Gate",
     "shortName": "Clock Tower Gate",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "transport",
     "periodId": "victorian-edwardian",
     "dateRange": "NHLE Listed 1969",
@@ -1155,8 +1155,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1042870).",
-    "description": "Clock Tower Gate is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1042870, designated 1969, OS Grid Reference NZ 02841 84303). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1042870).",
+    "description": "Clock Tower Gate is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1042870, designated 1969, OS Grid Reference NZ 02841 84303). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1042870",
     "source": "nhle-live-snapshot"
   },
@@ -1227,8 +1227,8 @@
     "listEntry": "1036392",
     "name": "Orangery with Walled Garden to Rear at Longleat House",
     "shortName": "Orangery with Walled Garden to R…",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "domestic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1968",
@@ -1239,8 +1239,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1036392).",
-    "description": "Orangery with Walled Garden to Rear at Longleat House is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1036392, designated 1968, OS Grid Reference ST 80876 43120). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1036392).",
+    "description": "Orangery with Walled Garden to Rear at Longleat House is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1036392, designated 1968, OS Grid Reference ST 80876 43120). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1036392",
     "source": "nhle-live-snapshot"
   },
@@ -1395,8 +1395,8 @@
     "listEntry": "1038000",
     "name": "Caverswall Castle, Screen Walls, Gatehouse and Bridge",
     "shortName": "Caverswall Castle, Screen Walls,…",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "domestic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1953",
@@ -1407,8 +1407,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1038000).",
-    "description": "Caverswall Castle, Screen Walls, Gatehouse and Bridge is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1038000, designated 1953, OS Grid Reference SJ 95083 42808). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1038000).",
+    "description": "Caverswall Castle, Screen Walls, Gatehouse and Bridge is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1038000, designated 1953, OS Grid Reference SJ 95083 42808). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1038000",
     "source": "nhle-live-snapshot"
   },
@@ -1437,8 +1437,8 @@
     "listEntry": "1024866",
     "name": "Grainger Market",
     "shortName": "Grainger Market",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "civic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1954",
@@ -1449,8 +1449,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1024866).",
-    "description": "Grainger Market is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1024866, designated 1954, OS Grid Reference NZ 24749 64311). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1024866).",
+    "description": "Grainger Market is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1024866, designated 1954, OS Grid Reference NZ 24749 64311). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1024866",
     "source": "nhle-live-snapshot"
   },
@@ -1731,8 +1731,8 @@
     "listEntry": "1021639",
     "name": "Lovemead House",
     "shortName": "Lovemead House",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "domestic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1950",
@@ -1743,8 +1743,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1021639).",
-    "description": "Lovemead House is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1021639, designated 1950, OS Grid Reference ST 85872 58087). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1021639).",
+    "description": "Lovemead House is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1021639, designated 1950, OS Grid Reference ST 85872 58087). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1021639",
     "source": "nhle-live-snapshot"
   },
@@ -1773,8 +1773,8 @@
     "listEntry": "1026826",
     "name": "The Market Cross",
     "shortName": "The Market Cross",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "civic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1950",
@@ -1785,8 +1785,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1026826).",
-    "description": "The Market Cross is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1026826, designated 1950, OS Grid Reference SU 86062 04819). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1026826).",
+    "description": "The Market Cross is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1026826, designated 1950, OS Grid Reference SU 86062 04819). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1026826",
     "source": "nhle-live-snapshot"
   },
@@ -1857,8 +1857,8 @@
     "listEntry": "1084984",
     "name": "Herne Windmill",
     "shortName": "Herne Windmill",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "industrial",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1951",
@@ -1869,8 +1869,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1084984).",
-    "description": "Herne Windmill is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1084984, designated 1951, OS Grid Reference TR 18510 66486). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1084984).",
+    "description": "Herne Windmill is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1084984, designated 1951, OS Grid Reference TR 18510 66486). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1084984",
     "source": "nhle-live-snapshot"
   },
@@ -1899,8 +1899,8 @@
     "listEntry": "1021755",
     "name": "Beanacre Old Manor",
     "shortName": "Beanacre Old Manor",
-    "designation": "GII",
-    "gradeLabel": "Grade II Listed Building",
+    "designation": "GI",
+    "gradeLabel": "Grade I Listed Building",
     "groupId": "domestic",
     "periodId": "georgian-regency",
     "dateRange": "NHLE Listed 1985",
@@ -1911,8 +1911,8 @@
     "atRisk": false,
     "riskPriority": "none",
     "riskNote": "",
-    "summary": "Grade II Listed Building drawn live from Historic England's National Heritage List (#1021755).",
-    "description": "Beanacre Old Manor is designated as a Grade II Listed Building on Historic England's National Heritage List for England (List Entry #1021755, designated 1985, OS Grid Reference ST 90161 65783). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
+    "summary": "Grade I Listed Building drawn live from Historic England's National Heritage List (#1021755).",
+    "description": "Beanacre Old Manor is designated as a Grade I Listed Building on Historic England's National Heritage List for England (List Entry #1021755, designated 1985, OS Grid Reference ST 90161 65783). Open the official NHLE record or activate the live ArcGIS GeoJSON map for full statutory boundaries.",
     "hyperlink": "https://historicengland.org.uk/listing/the-list/list-entry/1021755",
     "source": "nhle-live-snapshot"
   },

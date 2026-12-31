@@ -121,6 +121,7 @@ export const DESIGNATION_ORDER = DESIGNATION_SYMBOLS.map((s) => s.code);
 
 export function normalizeDesignation(rawType = '', rawGrade = '') {
   const combined = `${rawType || ''} ${rawGrade || ''}`.trim().toUpperCase();
+  const gradeClean = String(rawGrade || '').trim().toUpperCase();
 
   if (combined === 'WHS' || combined.includes('WORLD HERITAGE')) return 'WHS';
   if (combined === 'PW' || combined.includes('WRECK')) return 'PW';
@@ -128,13 +129,34 @@ export function normalizeDesignation(rawType = '', rawGrade = '') {
   if (combined === 'RPG' || combined.includes('PARK') || combined.includes('GARDEN')) return 'RPG';
   if (combined === 'SM' || combined.includes('SCHEDULED') || combined.includes('MONUMENT')) return 'SM';
 
-  if (combined === 'GII*' || /\bII\*/.test(combined) || combined.includes('GRADE II*') || combined.includes('GRADE 2*')) {
+  if (
+    gradeClean === 'II*' ||
+    gradeClean === '2*' ||
+    combined === 'GII*' ||
+    /\bII\*/.test(combined) ||
+    combined.includes('GRADE II*') ||
+    combined.includes('GRADE 2*')
+  ) {
     return 'GII*';
   }
-  if (combined === 'GI' || /\bGRADE\s*I\b/.test(combined) || combined === 'I' || /\bGRADE\s*1\b/.test(combined)) {
+  if (
+    gradeClean === 'I' ||
+    gradeClean === '1' ||
+    combined === 'GI' ||
+    /\bGRADE\s*I\b/.test(combined) ||
+    combined === 'I' ||
+    /\bGRADE\s*1\b/.test(combined)
+  ) {
     return 'GI';
   }
-  if (combined === 'GII' || /\bII\b/.test(combined) || combined.includes('GRADE II') || combined.includes('GRADE 2')) {
+  if (
+    gradeClean === 'II' ||
+    gradeClean === '2' ||
+    combined === 'GII' ||
+    /\bII\b/.test(combined) ||
+    combined.includes('GRADE II') ||
+    combined.includes('GRADE 2')
+  ) {
     return 'GII';
   }
   if (combined.includes('LISTED')) return 'GII';

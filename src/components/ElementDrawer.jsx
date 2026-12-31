@@ -62,7 +62,7 @@ export function ElementDrawer({
   useEffect(() => {
     if (!isOpen || !selectedElement) return;
     const cached = mediaByEntry?.[selectedElement.listEntry];
-    if (cached?.imageUrl) {
+    if (cached?.imageUrl || cached?.p1216Checked) {
       setLoadingPhoto(false);
       return;
     }
@@ -471,11 +471,15 @@ export function ElementDrawer({
                     </span>
                   ) : media?.imageUrl ? (
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-950/65 px-2.5 py-1 text-[10px] font-medium text-white/90 backdrop-blur-md">
-                      Wikimedia Commons
+                      {media.source === 'wikidata-p1216'
+                        ? 'Wikidata P1216 · Commons'
+                        : media.source === 'wikidata-p1216+wikipedia'
+                        ? 'Wikidata P1216 · Wikipedia'
+                        : 'Wikipedia'}
                     </span>
                   ) : (
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-950/55 px-2.5 py-1 text-[10px] font-medium text-white/75 backdrop-blur-md">
-                      Offline / No P18 photo
+                      No P18 photo on Wikidata
                     </span>
                   )}
                 </div>
