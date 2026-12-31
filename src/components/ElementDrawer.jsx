@@ -14,6 +14,7 @@ import {
   Loader2,
   Map as MapIcon,
   MapPin,
+  Share2,
   ShieldAlert,
   Sparkles,
   X,
@@ -25,6 +26,7 @@ import {
   getNhleListingUrl,
 } from '../services/nhleClient';
 import { fetchWikidataMediaForRecord } from '../services/wikidataClient';
+import { copyShareText } from '../utils/shareUrl';
 import { getDesignationMeta } from '../utils/symbols';
 import { GROUP_MAP, HERITAGE_PERIODS, PERIOD_MAP } from '../utils/taxonomy';
 import { getRarityTier } from '../utils/rarity';
@@ -40,10 +42,12 @@ export function ElementDrawer({
   onClose,
   onSelectElement,
   onBackToCell,
+  getSiteShareUrl,
 }) {
   const [descExpanded, setDescExpanded] = useState(false);
   const [showLinkedArt, setShowLinkedArt] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
+  const [copiedSiteUrl, setCopiedSiteUrl] = useState(false);
   const [stageTab, setStageTab] = useState('photo'); // 'photo' | 'map'
   const [loadingPhoto, setLoadingPhoto] = useState(false);
 
@@ -51,6 +55,7 @@ export function ElementDrawer({
     setDescExpanded(false);
     setShowLinkedArt(false);
     setCopiedJson(false);
+    setCopiedSiteUrl(false);
   }, [selectedElement?.listEntry, selectedCell?.cellKey]);
 
   // Fetch Wikidata / Wikimedia Commons photo automatically when an element is inspected
@@ -336,14 +341,47 @@ export function ElementDrawer({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close inspector"
-            className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 dark:hover:bg-slate-800 dark:hover:text-white"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-1.5">
+            {getSiteShareUrl && (
+              <button
+                type="button"
+                onClick={async () => {
+                  const url = getSiteShareUrl(selectedElement.listEntry);
+                  const ok = await copyShareText(url);
+                  if (ok) {
+                    setCopiedSiteUrl(true);
+                    setTimeout(() => setCopiedSiteUrl(false), 2000);
+                  }
+                }}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition ${
+                  copiedSiteUrl
+                    ? 'border-emerald-500 bg-emerald-600 text-white'
+                    : 'border-stone-300 bg-white/80 text-stone-700 hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+                title="Copy direct share link to this NHLE site"
+              >
+                {copiedSiteUrl ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-3.5 w-3.5" />
+                    <span>Share</span>
+                  </>
+                )}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close inspector"
+              className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Scrollable Content */}

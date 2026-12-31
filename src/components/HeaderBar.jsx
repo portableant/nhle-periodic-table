@@ -13,13 +13,16 @@ import {
   HelpCircle,
   Image as ImageIcon,
   Layers,
+  Link2,
   Loader2,
   LocateFixed,
+  Mail,
   MapPin,
   Moon,
   Radio,
   RotateCcw,
   Search,
+  Share2,
   Sparkles,
   Sun,
   Upload,
@@ -31,6 +34,7 @@ import {
   HERITAGE_PACKS,
   UNESCO_WHS_JEWELS,
 } from '../utils/heritagePacks';
+import { buildSocialShareTargets, copyShareText } from '../utils/shareUrl';
 
 const RADIUS_OPTIONS = [2, 5, 10, 25];
 const PLACE_PRESETS = ['BA1 2LR', 'York', 'Durham', 'Whitby', 'Salisbury'];
@@ -98,18 +102,24 @@ export function HeaderBar({
   onToggleCardPhotos,
   onDiscoverRandom,
   onStartTour,
+  shareUrl,
+  shareTitle,
 }) {
   const fileInputRef = useRef(null);
   const packBtnRef = useRef(null);
   const packPanelRef = useRef(null);
   const liveBtnRef = useRef(null);
   const livePanelRef = useRef(null);
+  const shareBtnRef = useRef(null);
+  const sharePanelRef = useRef(null);
   const exportBtnRef = useRef(null);
   const exportPanelRef = useRef(null);
 
   const [packMenuOpen, setPackMenuOpen] = useState(false);
   const [liveMenuOpen, setLiveMenuOpen] = useState(false);
+  const [shareMenuOpen, setShareMenuOpen] = useState(false);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
 
   // Live NHLE popover form state
   const [liveTab, setLiveTab] = useState('radius'); // 'radius' | 'keyword'
@@ -123,10 +133,11 @@ export function HeaderBar({
   const currentPack = getHeritagePack(activePackId);
   const packCoords = useViewportClampedPopover(packBtnRef, packMenuOpen, 356, 'left');
   const liveCoords = useViewportClampedPopover(liveBtnRef, liveMenuOpen, 376, 'right');
+  const shareCoords = useViewportClampedPopover(shareBtnRef, shareMenuOpen, 340, 'right');
   const exportCoords = useViewportClampedPopover(exportBtnRef, exportMenuOpen, 256, 'right');
 
   useEffect(() => {
-    if (!packMenuOpen && !liveMenuOpen && !exportMenuOpen) return;
+    if (!packMenuOpen && !liveMenuOpen && !shareMenuOpen && !exportMenuOpen) return;
     const onPointerDown = (e) => {
       if (
         packMenuOpen &&
@@ -143,6 +154,13 @@ export function HeaderBar({
         setLiveMenuOpen(false);
       }
       if (
+        shareMenuOpen &&
+        !shareBtnRef.current?.contains(e.target) &&
+        !sharePanelRef.current?.contains(e.target)
+      ) {
+        setShareMenuOpen(false);
+      }
+      if (
         exportMenuOpen &&
         !exportBtnRef.current?.contains(e.target) &&
         !exportPanelRef.current?.contains(e.target)
@@ -154,6 +172,7 @@ export function HeaderBar({
       if (e.key === 'Escape') {
         setPackMenuOpen(false);
         setLiveMenuOpen(false);
+        setShareMenuOpen(false);
         setExportMenuOpen(false);
       }
     };
@@ -163,7 +182,7 @@ export function HeaderBar({
       window.removeEventListener('mousedown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [packMenuOpen, liveMenuOpen, exportMenuOpen]);
+  }, [packMenuOpen, liveMenuOpen, shareMenuOpen, exportMenuOpen]);
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
@@ -264,6 +283,7 @@ export function HeaderBar({
             type="button"
             onClick={() => {
               setLiveMenuOpen(false);
+              setShareMenuOpen(false);
               setExportMenuOpen(false);
               setPackMenuOpen((o) => !o);
             }}
@@ -341,6 +361,7 @@ export function HeaderBar({
             type="button"
             onClick={() => {
               setPackMenuOpen(false);
+              setShareMenuOpen(false);
               setExportMenuOpen(false);
               setLocalLiveError('');
               setLiveMenuOpen((o) => !o);
@@ -384,6 +405,27 @@ export function HeaderBar({
             className="hidden"
           />
 
+          {/* Share Current View URL Button */}
+          <button
+            ref={shareBtnRef}
+            type="button"
+            onClick={() => {
+              setPackMenuOpen(false);
+              setLiveMenuOpen(false);
+              setExportMenuOpen(false);
+              setCopiedShareLink(false);
+              setShareMenuOpen((o) => !o);
+            }}
+            aria-expanded={shareMenuOpen}
+            aria-haspopup="dialog"
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-300/90 bg-white/85 px-2 py-1.5 text-xs font-semibold text-stone-700 shadow-sm transition hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
+            title="Share direct link to this pack, filters, live query, or site"
+            aria-label="Share current view link"
+          >
+            <Share2 className="h-3.5 w-3.5" />
+            <span className="hidden lg:inline">Share</span>
+          </button>
+
           {/* Compact Export, Import & Zoom Menu */}
           <button
             ref={exportBtnRef}
@@ -392,6 +434,7 @@ export function HeaderBar({
             onClick={() => {
               setPackMenuOpen(false);
               setLiveMenuOpen(false);
+              setShareMenuOpen(false);
               setExportMenuOpen((o) => !o);
             }}
             aria-expanded={exportMenuOpen}
@@ -759,6 +802,129 @@ export function HeaderBar({
           </div>,
           document.body
         )}
+
+      {/* Viewport-Safe Portal: Share Current View URL Popover */}
+      {shareMenuOpen &&
+        shareCoords &&
+        (() => {
+          const social = buildSocialShareTargets({
+            url: shareUrl,
+            title: shareTitle,
+            text: `Explore ${shareTitle}`,
+          });
+          const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+          return createPortal(
+            <div
+              ref={sharePanelRef}
+              role="dialog"
+              aria-label="Share Periodic Table of Heritage link"
+              style={{
+                position: 'fixed',
+                top: `${shareCoords.top}px`,
+                left: `${shareCoords.left}px`,
+                width: `${shareCoords.width}px`,
+                maxHeight: `${shareCoords.maxHeight}px`,
+              }}
+              className="heritage-popover periodic-scroll z-[999] overflow-y-auto rounded-2xl p-3.5 space-y-3"
+            >
+              <div>
+                <div className="flex items-center gap-1.5 font-display text-sm font-bold text-stone-950 dark:text-white">
+                  <Link2 className="h-4 w-4 text-indigo-500" />
+                  Share This View
+                </div>
+                <p className="mt-0.5 text-[11px] text-stone-500 dark:text-slate-400">
+                  Link preserves your active pack, filters, view mode, live query &amp; open site.
+                </p>
+              </div>
+
+              {/* Readonly URL + Copy Button */}
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  readOnly
+                  value={shareUrl || ''}
+                  onFocus={(e) => e.target.select()}
+                  aria-label="Shareable URL"
+                  className="flex-1 truncate rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 font-mono text-[11px] text-stone-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                />
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const ok = await copyShareText(shareUrl);
+                    if (ok) {
+                      setCopiedShareLink(true);
+                      setTimeout(() => setCopiedShareLink(false), 2000);
+                    }
+                  }}
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white shadow-sm transition ${
+                    copiedShareLink
+                      ? 'bg-emerald-600'
+                      : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500'
+                  }`}
+                >
+                  {copiedShareLink ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      Copied
+                    </>
+                  ) : (
+                    'Copy'
+                  )}
+                </button>
+              </div>
+
+              {/* Social Share Targets */}
+              <div className="grid grid-cols-2 gap-1.5">
+                <a
+                  href={social.bluesky}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white/85 px-2.5 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-sky-400 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <span>Bluesky</span>
+                </a>
+                <a
+                  href={social.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white/85 px-2.5 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-stone-500 hover:text-stone-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <span>X / Twitter</span>
+                </a>
+                <a
+                  href={social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white/85 px-2.5 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-blue-500 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={social.email}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white/85 px-2.5 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-amber-500 hover:text-amber-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  <span>Email</span>
+                </a>
+              </div>
+
+              {canNativeShare && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
+                  }}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 py-1.5 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  <span>Share via Device…</span>
+                </button>
+              )}
+            </div>,
+            document.body
+          );
+        })()}
 
       {/* Viewport-Safe Portal: Export, Data & Zoom Menu */}
       {exportMenuOpen &&

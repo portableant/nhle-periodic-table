@@ -123,20 +123,20 @@ function normalizePack(packId) {
   };
 }
 
-const INITIAL_PACK = normalizePack(HERITAGE_PACKS[0].id);
-
-export function useNhleData() {
-  const [activePackId, setActivePackId] = useState(INITIAL_PACK.pack.id);
-  const [records, setRecords] = useState(INITIAL_PACK.records);
+export function useNhleData({ initialPackId } = {}) {
+  const bootPack = normalizePack(initialPackId || HERITAGE_PACKS[0].id);
+  const [activePackId, setActivePackId] = useState(bootPack.pack.id);
+  const [records, setRecords] = useState(bootPack.records);
   const [sourceMode, setSourceMode] = useState('curated'); // 'curated' | 'live' | 'cached' | 'custom'
   const [isLoadingLive, setIsLoadingLive] = useState(false);
   const [hasCachedSnapshot, setHasCachedSnapshot] = useState(false);
   const [telemetry, setTelemetry] = useState({
-    sourceLabel: `${INITIAL_PACK.pack.shortName} (+${NORMALIZED_WHS_JEWELS.length} WHS)`,
-    recordCount: INITIAL_PACK.records.length,
+    sourceLabel: `${bootPack.pack.shortName} (+${NORMALIZED_WHS_JEWELS.length} WHS)`,
+    recordCount: bootPack.records.length,
     liveCount: 0,
     liveQueryLabel: '',
     liveMode: null, // 'radius' | 'keyword' | 'sample' | null
+    liveShareMeta: null,
     latencyMs: null,
     updatedAt: null,
     error: null,
@@ -158,7 +158,7 @@ export function useNhleData() {
   }, []);
 
   const commitLiveResult = useCallback(
-    async ({ result, liveMode, mergeWithPack = false }) => {
+    async ({ result, liveMode, liveShareMeta = null, mergeWithPack = false }) => {
       const baseRecords = mergeWithPack ? normalizePack(activePackId).records : [];
       const finalRecords = ensureWhsJewelsRetained([...baseRecords, ...result.records]);
       const liveCount = finalRecords.filter((r) => r.isLiveNhle).length;
@@ -170,6 +170,7 @@ export function useNhleData() {
         sourceLabel: label,
         liveQueryLabel: result.queryLabel,
         liveMode,
+        liveShareMeta,
         updatedAt: nowIso,
       });
 
@@ -182,6 +183,7 @@ export function useNhleData() {
         liveCount,
         liveQueryLabel: result.queryLabel,
         liveMode,
+        liveShareMeta,
         latencyMs: result.latencyMs,
         updatedAt: nowIso,
         error: null,
@@ -264,7 +266,14 @@ export function useNhleData() {
           signal: controller.signal,
         });
 
-        return await commitLiveResult({ result, liveMode: 'radius', mergeWithPack });
+        return await commitLiveResult({
+          result,
+          liveMode: 'radius',
+          liveShareMeta: placeQuery
+            ? { mode: 'radius', place: placeQuery.trim(), radiusKm }
+            : null,
+          mergeWithPack,
+        });
       } catch (err) {
         if (err?.name === 'AbortError') return { ok: false, aborted: true };
         const msg = err?.message || 'Live NHLE radius query failed.';
@@ -292,7 +301,12 @@ export function useNhleData() {
           keyword,
           signal: controller.signal,
         });
-        return await commitLiveResult({ result, liveMode: 'keyword', mergeWithPack });
+        return await commitLiveResult({
+          result,
+          liveMode: 'keyword',
+          liveShareMeta: { mode: 'keyword', keyword: String(keyword || '').trim() },
+          mergeWithPack,
+        });
       } catch (err) {
         if (err?.name === 'AbortError') return { ok: false, aborted: true };
         const msg = err?.message || 'Live NHLE keyword search failed.';

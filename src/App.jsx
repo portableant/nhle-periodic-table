@@ -13,6 +13,12 @@ import {
 } from './services/wikidataClient';
 import { downloadPngPoster, downloadSvgPoster } from './utils/posterExport';
 import { startHeritageTour } from './utils/guidedTour';
+import { getHeritagePack } from './utils/heritagePacks';
+import {
+  buildShareUrl,
+  parseShareStateFromUrl,
+  syncBrowserShareUrl,
+} from './utils/shareUrl';
 import { HERITAGE_GROUPS } from './utils/taxonomy';
 
 const INITIAL_FILTERS = {
@@ -26,7 +32,10 @@ const INITIAL_FILTERS = {
 };
 
 export default function App() {
+  const initialUrlState = useMemo(() => parseShareStateFromUrl(), []);
+
   const [darkMode, setDarkMode] = useState(() => {
+    if (typeof initialUrlState.darkMode === 'boolean') return initialUrlState.darkMode;
     if (typeof window === 'undefined') return false;
     const saved = window.localStorage.getItem('nhle-theme');
     if (saved === 'dark') return true;
@@ -34,9 +43,9 @@ export default function App() {
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   });
 
-  const [viewMode, setViewMode] = useState('specimen');
-  const [colorMode, setColorMode] = useState('typology');
-  const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [viewMode, setViewMode] = useState(initialUrlState.viewMode);
+  const [colorMode, setColorMode] = useState(initialUrlState.colorMode);
+  const [filters, setFilters] = useState(initialUrlState.filters);
   const [zoom, setZoom] = useState(1);
 
   const [hoveredGroup, setHoveredGroup] = useState(null);
@@ -58,6 +67,8 @@ export default function App() {
   const searchInputRef = useRef(null);
   const dragCounterRef = useRef(0);
   const photoAbortRef = useRef(null);
+  const pendingSiteRef = useRef(initialUrlState.siteEntry);
+  const liveBootRanRef = useRef(false);
 
   const {
     records,
@@ -73,7 +84,7 @@ export default function App() {
     importLocalFile,
     restoreCachedSnapshot,
     resetToSeed,
-  } = useNhleData();
+  } = useNhleData({ initialPackId: initialUrlState.packId });
 
   const {
     enrichedRecords,
@@ -148,6 +159,74 @@ export default function App() {
     setSelectedCell(null);
     setSelectedElement(pick);
   }, [enrichedRecords, matchingIds]);
+
+  // Auto-run shared Live NHLE radius/keyword query from URL on mount
+  useEffect(() => {
+    if (liveBootRanRef.current) return;
+    liveBootRanRef.current = true;
+    if (initialUrlState.livePlace) {
+      queryLiveRadius({
+        placeQuery: initialUrlState.livePlace,
+        radiusKm: initialUrlState.liveRadiusKm,
+        mergeWithPack: false,
+      });
+    } else if (initialUrlState.liveKeyword) {
+      queryLiveKeyword({
+        keyword: initialUrlState.liveKeyword,
+        mergeWithPack: false,
+      });
+    }
+  }, [initialUrlState, queryLiveKeyword, queryLiveRadius]);
+
+  // Auto-open deep-linked NHLE site (?site=1010140) once records are hydrated
+  useEffect(() => {
+    const targetId = pendingSiteRef.current;
+    if (!targetId || enrichedRecords.length === 0) return;
+    const match = enrichedRecords.find((r) => String(r.listEntry) === String(targetId));
+    if (match) {
+      setSelectedElement(match);
+      pendingSiteRef.current = null;
+    }
+  }, [enrichedRecords]);
+
+  // Keep browser address bar synced with active pack, filters, live query & inspected site
+  const shareState = useMemo(
+    () => ({
+      packId: activePackId,
+      viewMode,
+      colorMode,
+      filters,
+      siteEntry: selectedElement?.listEntry ?? null,
+      liveMeta: sourceMode === 'live' ? telemetry.liveShareMeta : null,
+    }),
+    [activePackId, viewMode, colorMode, filters, selectedElement?.listEntry, sourceMode, telemetry.liveShareMeta]
+  );
+
+  useEffect(() => {
+    syncBrowserShareUrl(shareState);
+  }, [shareState]);
+
+  const currentShareUrl = useMemo(() => buildShareUrl(shareState), [shareState]);
+
+  const currentShareTitle = useMemo(() => {
+    if (selectedElement) {
+      return `${selectedElement.name} (NHLE #${selectedElement.listEntry}) — Periodic Table of Heritage`;
+    }
+    if (sourceMode === 'live' && telemetry.liveQueryLabel) {
+      return `${telemetry.liveQueryLabel} — Periodic Table of Heritage`;
+    }
+    const pack = getHeritagePack(activePackId);
+    return `${pack.name} — Periodic Table of Heritage`;
+  }, [activePackId, selectedElement, sourceMode, telemetry.liveQueryLabel]);
+
+  const getSiteShareUrl = useCallback(
+    (entryId) =>
+      buildShareUrl({
+        ...shareState,
+        siteEntry: entryId,
+      }),
+    [shareState]
+  );
 
   // Sync Tailwind dark class
   useEffect(() => {
@@ -399,6 +478,8 @@ export default function App() {
         onToggleCardPhotos={() => setShowCardPhotos((v) => !v)}
         onDiscoverRandom={handleDiscoverRandom}
         onStartTour={handleStartTour}
+        shareUrl={currentShareUrl}
+        shareTitle={currentShareTitle}
       />
 
       <FilterBar
@@ -519,6 +600,7 @@ export default function App() {
           if (cell !== undefined) setSelectedCell(cell);
         }}
         onBackToCell={() => setSelectedElement(null)}
+        getSiteShareUrl={getSiteShareUrl}
       />
 
       {/* Drag & Drop File Upload Overlay */}
